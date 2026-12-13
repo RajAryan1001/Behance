@@ -63,7 +63,7 @@ export default function Footer() {
           <div className="grid items-start gap-y-5 md:grid-cols-[190px_1fr]">
             <span className="flex h-6 items-center gap-2 text-[17px] font-bold"><span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand text-[11px] font-extrabold">Ch</span> CreativeHub</span>
             <div className="space-y-5">
-              <p className="text-[16px] leading-6">© {new Date().getFullYear()} CreativeHub. All rights reserved. <span className="text-white/50">· Frontend demo — no real accounts or payments.</span></p>
+              <p className="text-[16px] leading-6">© {new Date().getFullYear()} CreativeHub. All rights reserved. <span className="text-white/50">· Demo project — no real payments.</span></p>
               <ul className="flex flex-wrap items-center gap-x-9 gap-y-3 text-[16px]">
                 <li>
                   <Dropdown className="text-ink" menuClassName="bottom-full mb-2 mt-0" trigger={({ toggle }) => (
