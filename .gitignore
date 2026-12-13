@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+uploads/
+.mongo-data/
+_to_delete/
+*.log
+*.tgz
+.DS_Store
+Claude outputs/

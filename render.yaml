@@ -1,0 +1,38 @@
+# Render Blueprint — creates the CreativeHub API web service.
+# Render → New → Blueprint → pick this repo. You'll be asked for MONGODB_URI (Atlas) and CLIENT_URL.
+services:
+  - type: web
+    name: creativehub-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false            # paste your Atlas connection string in the Render dashboard
+      - key: CLIENT_URL
+        sync: false            # your Vercel URL, e.g. https://creativehub.vercel.app
+      - key: JWT_ACCESS_SECRET
+        generateValue: true    # Render generates a strong random secret
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: SERVER_URL
+        value: ""              # relative /uploads links, served through the Vercel proxy
+      - key: UPLOAD_STORAGE
+        value: mongo           # Render's disk is wiped on restart; images go to MongoDB GridFS
+      - key: TRUST_PROXY
+        value: "2"             # Vercel rewrite → Render proxy → API
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: AUTO_SEED
+        value: "true"          # load the demo data the first time the database is empty
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
