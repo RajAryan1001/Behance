@@ -2,8 +2,8 @@ node_modules/
 dist/
 .env
 .env.local
-uploads/
-.mongo-data/
+/backend/uploads/
+/backend/.mongo-data/
 _to_delete/
 *.log
 *.tgz
