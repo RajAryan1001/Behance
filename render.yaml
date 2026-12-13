@@ -7,7 +7,7 @@ services:
     plan: free
     region: singapore
     rootDir: backend
-    buildCommand: npm ci --omit=dev
+    buildCommand: npm ci --omit=dev && node scripts/fetch-mongod.mjs
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeploy: true
@@ -17,7 +17,7 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: MONGODB_URI
-        sync: false            # paste your Atlas connection string in the Render dashboard
+        sync: false            # Atlas connection string. Leave empty = bundled MongoDB with TEMPORARY data
       - key: CLIENT_URL
         sync: false            # your Vercel URL, e.g. https://creativehub.vercel.app
       - key: JWT_ACCESS_SECRET
@@ -36,3 +36,5 @@ services:
         value: "true"          # load the demo data the first time the database is empty
       - key: MONGOMS_DISABLE_POSTINSTALL
         value: "1"
+      - key: MONGOMS_DOWNLOAD_DIR
+        value: .mongo-bin      # bundled MongoDB binary, downloaded at build time

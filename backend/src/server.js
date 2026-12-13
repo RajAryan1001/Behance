@@ -1,7 +1,7 @@
 import http from 'node:http'
 import { env } from './config/env.js'
 import { logger } from './config/logger.js'
-import { connectDB, disconnectDB } from './config/db.js'
+import { connectDB, disconnectDB, dbMode } from './config/db.js'
 import { createApp } from './app.js'
 import { initRealtime } from './realtime/socket.js'
 import { settleEnded } from './modules/auctions/auction.service.js'
@@ -12,7 +12,7 @@ import { isProd } from './config/env.js'
 async function main() {
   await connectDB()
   // Demo data on an empty database: on by default in development; in production only when AUTO_SEED=true is set
-  const autoSeed = isProd ? process.env.AUTO_SEED === 'true' : env.AUTO_SEED
+  const autoSeed = isProd ? process.env.AUTO_SEED === 'true' || dbMode === 'ephemeral' : env.AUTO_SEED
   if (autoSeed && (await User.estimatedDocumentCount()) === 0) {
     logger.info('Empty database — loading the demo data (same as npm run seed)…')
     await seedDatabase({ quiet: true })

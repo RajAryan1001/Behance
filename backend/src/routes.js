@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import mongoose from './config/mongoose.js'
+import { dbMode } from './config/db.js'
 import authRoutes from './modules/auth/auth.routes.js'
 import userRoutes from './modules/users/user.routes.js'
 import projectRoutes from './modules/projects/project.routes.js'
@@ -18,7 +19,7 @@ import uploadRoutes from './modules/uploads/upload.routes.js'
 const api = Router()
 
 api.get('/health', (_req, res) =>
-  res.json({ success: true, data: { status: 'ok', db: mongoose.connection.readyState === 1 ? 'up' : 'down', time: new Date().toISOString() } }),
+  res.json({ success: true, data: { status: 'ok', db: mongoose.connection.readyState === 1 ? 'up' : 'down', storage: dbMode, time: new Date().toISOString() } }),
 )
 
 api.use('/auth', authRoutes)

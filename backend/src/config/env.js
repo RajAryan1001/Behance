@@ -8,7 +8,8 @@ if (process.env.NODE_ENV !== 'test' && fs.existsSync('.env') && typeof process.l
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().int().positive().default(5000),
-  MONGODB_URI: z.string().min(1).default('mongodb://127.0.0.1:27017/creativehub'),
+  // Empty = start a bundled MongoDB (temporary in production — set an Atlas URI to keep data)
+  MONGODB_URI: z.string().trim().default('mongodb://127.0.0.1:27017/creativehub'),
   // Development only: start a local MongoDB automatically when MONGODB_URI can't be reached
   MONGO_AUTO_START: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
   MONGO_AUTO_PORT: z.coerce.number().int().positive().default(27018),

@@ -9,3 +9,4 @@ _to_delete/
 *.tgz
 .DS_Store
 Claude outputs/
+/backend/.mongo-bin/
