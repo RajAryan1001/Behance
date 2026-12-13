@@ -5,12 +5,17 @@ Express + MongoDB API (`backend/`).
 
 ## Run locally (Windows)
 ```bash
-cd backend  && npm install
-cd ../frontend && npm install
+cd C:\Behance
+npm run setup     # once: installs root, backend and frontend packages
+npm run dev       # starts the API (http://localhost:5000) and the website (http://localhost:5173)
 ```
-Then double-click `start-dev.bat` (or `npm run dev` in both folders) and open http://localhost:5173.
-No MongoDB install is needed: the API starts a local one and loads demo data on first run.
+(or double-click `start-dev.bat`). Open http://localhost:5173.
+No MongoDB install is needed: if nothing runs on `localhost:27017`, the API starts a local one
+(downloaded once) and loads demo data on first run.
 Demo login: `alex@creativehub.demo` / `Password@123`.
+
+If the website shows **"http proxy error … ECONNREFUSED"** in the terminal, the API isn't running —
+use `npm run dev` from `C:\Behance` (it starts both) and read the `[api]` lines for the reason.
 
 ## Deployment
 | Part | Host | Config |
