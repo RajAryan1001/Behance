@@ -23,7 +23,7 @@ async function startBundledMongo({ persistent }) {
       dbPath,
       storageEngine: 'wiredTiger',
       port: persistent ? env.MONGO_AUTO_PORT : undefined,
-      args: ['--wiredTigerCacheSizeGB', '0.1'], // small hosts (Render free = 512 MB RAM)
+      args: ['--wiredTigerCacheSizeGB', '0.25'], // small hosts (Render free = 512 MB RAM)
       launchTimeout: 120_000,
     },
   })
