@@ -6,7 +6,7 @@ Express + MongoDB API (`backend/`).
 ## Run locally (Windows)
 ```bash
 cd C:\Behance
-npm run setup     # once: installs root, backend and frontend packages
+npm run setup     # once: installs backend and frontend packages
 npm run dev       # starts the API (http://localhost:5000) and the website (http://localhost:5173)
 ```
 (or double-click `start-dev.bat`). Open http://localhost:5173.
